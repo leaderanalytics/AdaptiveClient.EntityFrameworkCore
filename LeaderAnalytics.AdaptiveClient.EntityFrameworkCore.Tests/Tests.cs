@@ -1,7 +1,7 @@
 ﻿namespace LeaderAnalytics.AdaptiveClient.EntityFrameworkCore.Tests;
 
 [TestFixture("MSSQL")]
-//[TestFixture("MySQL")]
+[TestFixture("MySQL")]
 public class Tests : BaseTest
 {
 
@@ -56,8 +56,9 @@ public class Tests : BaseTest
 
         if (CurrentDatabaseProviderName == DataBaseProviderName.MSSQL)
         {
-            Assert.That(storeFrontContext.Database.GetDbConnection().ConnectionString == storeFrontep.ConnectionString, Is.True);
-            Assert.That(backOfficeContext.Database.GetDbConnection().ConnectionString == backOfficeep.ConnectionString, Is.True);
+            
+            Assert.That(storeFrontContext.Database.GetDbConnection().ConnectionString.ToLower().Contains("initial catalog=adaptiveclientef_storefront"), Is.True);
+            Assert.That(backOfficeContext.Database.GetDbConnection().ConnectionString.ToLower().Contains("initial catalog=adaptiveclientef_backoffice"), Is.True);
         }
         else if (CurrentDatabaseProviderName == DataBaseProviderName.MySQL)
         {

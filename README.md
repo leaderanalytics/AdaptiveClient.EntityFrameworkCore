@@ -10,6 +10,9 @@ Get the [Nuget package](https://www.nuget.org/packages/AdaptiveClient.EntityFram
 
 
 ### Change log
+
+2026-12-18 v7 - Migrate to .net 11 / EF 11.  [Replace Pomelo.EntityFrameworkCore.MySql with Microtink.EntityFrameworkCore.MySql](https://github.com/microting/Pomelo.EntityFrameworkCore.MySql).
+
 2024-11-29 v5 - Migrate to .net 9 / EF 9.
 
 2022-12-27 v4 - Migrate to .net 7 / EF 7.
